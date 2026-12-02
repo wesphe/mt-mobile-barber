@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>MT Mobile Barber</title>
+<meta name="description" content="MT Mobile Barber, Khayelitsha. R80 any cut. We come to your safe place. Open 7 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--elev:#0d0d0f;--elev2:#16161a;--line:rgba(255,255,255,.08);
+  --text:#f5f5f7;--muted:#86868b;--gold:#c9a24b;--gold-soft:#e6c77a;
+  --r:22px;--ease:cubic-bezier(.2,.8,.2,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif;font-size:17px;line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.serif{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.02em}
+.gold{color:var(--gold-soft)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.logo{font-size:15px;font-weight:600;letter-spacing:.02em}
+.logo b{color:var(--gold-soft);font-weight:600}
+.nav nav{display:flex;gap:26px;align-items:center;font-size:13px;color:#d2d2d7}
+.nav nav a:hover{color:#fff}
+.pill{background:var(--text);color:#000!important;padding:6px 14px;border-radius:980px;font-weight:600}
+@media(max-width:600px){.nav nav a:not(.pill){display:none}}
+
+/* Hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.05);transform:scale(1.04);animation:zoom 14s var(--ease) forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.35) 45%,#000 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:72px;width:100%}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px}
+.hero h1{font-size:clamp(56px,11vw,128px);line-height:.92}
+.hero h1 em{color:var(--gold-soft)}
+.hero p{max-width:460px;margin:22px 0 32px;color:#d2d2d7;font-size:19px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:980px;font-weight:600;font-size:16px;border:0;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--gold);color:#000}
+.btn-primary:hover{background:var(--gold-soft)}
+.btn-glass{background:rgba(255,255,255,.12);color:#fff;backdrop-filter:blur(10px)}
+.btn-glass:hover{background:rgba(255,255,255,.2)}
+
+/* Sections */
+section.block{padding:110px 0}
+.head{text-align:center;margin-bottom:56px}
+.head h2{font-size:clamp(44px,6vw,72px);line-height:1}
+.head p{color:var(--muted);margin-top:12px;font-size:19px}
+
+/* Price */
+.hero-price{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px;border-radius:var(--r);background:radial-gradient(120% 140% at 50% 0%,#241c0b 0%,var(--elev) 55%);border:1px solid var(--line);margin-bottom:16px}
+.hero-price .big{font-size:clamp(88px,16vw,160px);line-height:.9;color:var(--gold-soft)}
+.hero-price span{color:var(--muted);margin-top:8px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--elev);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.card h3{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row b{font-weight:600;font-variant-numeric:tabular-nums}
+.fine{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+
+/* Gallery */
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(6,1fr);grid-auto-rows:260px}
+.gallery figure{position:relative;overflow:hidden;border-radius:var(--r);grid-column:span 2;background:var(--elev)}
+.gallery figure:nth-child(1){grid-column:span 4;grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform .8s var(--ease),filter .6s}
+.gallery figure:hover img{transform:scale(1.04);filter:grayscale(.2)}
+.gallery figcaption{position:absolute;left:18px;bottom:16px;font-size:15px;font-weight:600;padding:6px 12px;border-radius:980px;background:rgba(0,0,0,.5);backdrop-filter:blur(12px)}
+@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.gallery figure,.gallery figure:nth-child(1){grid-column:span 1;grid-row:span 1}.gallery figure:nth-child(1){grid-column:span 2;grid-row:span 2}}
+.credit{text-align:center;color:#515154;font-size:12px;margin-top:18px}
+
+/* Booking */
+.book{max-width:520px;margin:0 auto;padding:34px}
+.field{margin-bottom:24px}
+.label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px}
+input[type=text]{width:100%;height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--elev2);color:var(--text);font:inherit;outline:none;transition:border .2s,box-shadow .2s}
+input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:38px;padding:0 16px;border-radius:980px;border:1px solid var(--line);background:var(--elev2);color:#d2d2d7;font:inherit;font-size:15px;cursor:pointer;transition:all .2s var(--ease)}
+.chip[aria-pressed=true]{background:var(--text);color:#000;border-color:var(--text)}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:var(--elev2);border:1px solid var(--line)}
+.seg button{height:40px;border:0;border-radius:10px;background:transparent;color:#d2d2d7;font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:all .25s var(--ease)}
+.seg button[aria-pressed=true]{background:#2c2c30;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.total{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-top:1px solid var(--line);margin-top:6px}
+.total span{color:var(--muted)}
+.total b{font-family:'Instrument Serif',serif;font-weight:400;font-size:48px;color:var(--gold-soft);line-height:1}
+.err{color:#ff453a;font-size:14px;margin:-12px 0 16px}
+.book .btn{width:100%}
+
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a href="#top" class="logo">MT <b>Mobile Barber</b></a>
+  <nav><a href="#prices">Prices</a><a href="#cuts">Cuts</a><a href="#book" class="pill">Book</a></nav>
+</div></header>
+
+<section id="top" class="hero">
+  <img src="img/hero.jpg" alt="Textured fade haircut in profile">
+  <div class="wrap">
+    <div class="kicker">Khayelitsha · Open 7 days</div>
+    <h1 class="serif">Fresh fades.<br><em>At your door.</em></h1>
+    <p>Book me, and let me do the rest. Clean fades, crisp line-ups and sharp afro shapes, cut where you feel safe.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#book">Book a cut</a>
+      <a class="btn btn-glass" href="tel:+27751597395">Call 075 159 7395</a>
+    </div>
+  </div>
+</section>
+
+<section id="prices" class="block"><div class="wrap">
+  <div class="head reveal"><h2 class="serif">Simple pricing.</h2><p>Any cut. With or without dye. Same price.</p></div>
+  <div class="hero-price reveal"><div class="big serif">R80</div><span>Any cut in Makhaza, before 7PM</span></div>
+  <div class="grid">
+    <div class="card reveal"><h3>Before 7PM</h3><div class="row"><span>Makhaza</span><b>R80</b></div><div class="row"><span>Other areas</span><b>R110</b></div></div>
+    <div class="card reveal"><h3>After 7PM</h3><div class="row"><span>Makhaza</span><b>R90</b></div><div class="row"><span>Other areas</span><b>R120</b></div></div>
+    <div class="card reveal"><h3>Transport</h3><div class="row"><span>Makhaza</span><b class="gold">Free</b></div><div class="row"><span>Harare, Kuyasa, Site C, Site B</span><b>+R30</b></div><div class="row"><span>After 7PM</span><b>+R10</b></div></div>
+  </div>
+  <p class="fine">Available in Khayelitsha &amp; surrounding areas.</p>
+</div></section>
+
+<section id="cuts" class="block" style="padding-top:0"><div class="wrap">
+  <div class="head reveal"><h2 class="serif">The cuts.</h2><p>Precision every time.</p></div>
+  <div class="gallery reveal">
+    <figure><img src="img/1.jpg" alt="Fade with braids" loading="lazy"><figcaption>Fade &amp; Braids</figcaption></figure>
+    <figure><img src="img/2.jpg" alt="Mid fade in progress" loading="lazy"><figcaption>Mid Fade</figcaption></figure>
+    <figure><img src="img/3.jpg" alt="Line-up in progress" loading="lazy"><figcaption>Line-Up</figcaption></figure>
+    <figure><img src="img/4.jpg" alt="Afro shape-up" loading="lazy"><figcaption>Afro Shape-Up</figcaption></figure>
+    <figure><img src="img/5.jpg" alt="Low fade" loading="lazy"><figcaption>Low Fade</figcaption></figure>
+    <figure><img src="img/6.jpg" alt="Barber at work" loading="lazy"><figcaption>Taper</figcaption></figure>
+  </div>
+  <p class="credit">Style reference photos via Unsplash (free licence).</p>
+</div></section>
+
+<section id="book" class="block" style="padding-top:0"><div class="wrap">
+  <div class="head reveal"><h2 class="serif">Book in seconds.</h2><p>Pick your spot. We'll confirm on WhatsApp.</p></div>
+  <form id="bookForm" class="card book reveal" novalidate>
+    <div class="field"><label class="label" for="name">Name</label><input id="name" type="text" placeholder="Your name" autocomplete="given-name"></div>
+    <div class="field"><span class="label">Area</span>
+      <div class="chips" id="area">
+        <button type="button" class="chip" data-v="makhaza" aria-pressed="true">Makhaza</button>
+        <button type="button" class="chip" data-v="harare" aria-pressed="false">Harare</button>
+        <button type="button" class="chip" data-v="kuyasa" aria-pressed="false">Kuyasa</button>
+        <button type="button" class="chip" data-v="sitec" aria-pressed="false">Site C</button>
+        <button type="button" class="chip" data-v="siteb" aria-pressed="false">Site B</button>
+        <button type="button" class="chip" data-v="other" aria-pressed="false">Other</button>
+      </div>
+    </div>
+    <div class="field"><span class="label">Time</span>
+      <div class="seg" id="time">
+        <button type="button" data-v="before" aria-pressed="true">Before 7PM</button>
+        <button type="button" data-v="after" aria-pressed="false">After 7PM</button>
+      </div>
+    </div>
+    <div class="total"><span>Estimated total</span><b id="total">R80</b></div>
+    <p id="err" class="err" hidden>Please enter your name.</p>
+    <a id="wa" class="btn btn-primary" href="https://wa.me/27710211414" target="_blank" rel="noopener">Continue on WhatsApp</a>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <span>MT Mobile Barber · Khayelitsha · Open 7 days</span>
+  <span>WhatsApp <a href="https://wa.me/27710211414">071 021 1414</a> · Calls <a href="tel:+27751597395">075 159 7395</a></span>
+</div></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const names = {makhaza:'Makhaza',harare:'Harare',kuyasa:'Kuyasa',sitec:'Site C',siteb:'Site B',other:'another area'};
+const state = {area:'makhaza', time:'before'};
+
+function group(id, key) {
+  $(id).addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    state[key] = b.dataset.v; update();
+  });
+}
+function calc() {
+  const after = state.time === 'after', mk = state.area === 'makhaza';
+  let p = mk ? (after ? 90 : 80) : (after ? 120 : 110);
+  if (['harare','kuyasa','sitec','siteb'].includes(state.area)) p += 30;
+  if (after && !mk) p += 10;
+  return p;
+}
+const update = () => { $('total').textContent = 'R' + calc(); if ($('wa')) waLink(); };
+group('area', 'area'); group('time', 'time'); update();
+
+function waLink() {
+  const n = $('name').value.trim() || 'a client';
+  const when = state.time === 'after' ? 'after 7PM' : 'before 7PM';
+  const msg = 'Hi MT Mobile Barber, I\'m ' + n + '. I\'d like to book a cut in ' + names[state.area] + ' ' + when + '. Estimated total R' + calc() + '.';
+  $('wa').href = 'https://wa.me/27710211414?text=' + encodeURIComponent(msg);
+}
+$('name').addEventListener('input', () => { waLink(); $('err').hidden = true; });
+$('bookForm').onsubmit = (e) => e.preventDefault();
+$('wa').addEventListener('click', (e) => {
+  if (!$('name').value.trim()) { e.preventDefault(); $('err').hidden = false; $('name').focus(); }
+});
+
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
